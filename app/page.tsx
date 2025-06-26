@@ -1,13 +1,7 @@
 'use client';
-
 import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
-//import ProfileSection from './components/ProfileSection';
 import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
-import Contact from './components/Contact';
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState('home');
@@ -15,29 +9,17 @@ export default function Home() {
   const scrollToSection = (sectionId: string) => {
     if (sectionId === 'home') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      const element = document.getElementById(sectionId);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
     }
     setActiveSection(sectionId);
   };
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['home', 'about', 'skills', 'projects', 'contact'];
       const scrollPosition = window.scrollY + 100;
-
-      for (const section of sections.reverse()) {
-        const element = document.getElementById(section);
-        if (element && scrollPosition >= element.offsetTop) {
-          setActiveSection(section);
-          break;
-        }
-        if (scrollPosition < 100) {
-          setActiveSection('home');
-        }
+      
+      // Since we only have the home section now, always set to home when scrolling
+      if (scrollPosition < 100) {
+        setActiveSection('home');
       }
     };
 
@@ -51,20 +33,10 @@ export default function Home() {
         activeSection={activeSection}
         onSectionClick={scrollToSection}
       />
-
-      {/* <section className="bg-gradient-to-b from-gray-900 via-gray-800 to-transparent py-16">
-        <ProfileSection />
-      </section> */}
-
-
+      
       <div id="home">
         <Hero onScrollToSection={scrollToSection} />
       </div>
-
-      <About />
-      <Skills />
-      <Projects />
-      <Contact />
 
       <footer className="bg-black text-center py-8">
         <p className="text-gray-400">
