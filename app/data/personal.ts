@@ -1,6 +1,6 @@
 // Personal information that appears throughout your site
 export const personalInfo = {
-  name: "Stephen Odhiambo Ochieng",                           // Replace with your name
+  name: "Stephen Ochieng",                           // Replace with your name
   title: "Full Stack Developer",
   tagline: "Building modern web applications with TypeScript, React, Next.js, and AdonisJS",
   bio: "I'm a passionate full-stack developer with over 2 years of hands-on experience building scalable web applications. My journey in software development has been driven by curiosity and a love for solving complex problems.",

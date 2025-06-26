@@ -1,3 +1,5 @@
+'use client';
+
 import Image from 'next/image';
 
 const ProfileSection = () => {
@@ -13,7 +15,7 @@ const ProfileSection = () => {
         />
       </div>
       <h2 className="mt-4 text-xl sm:text-2xl font-semibold text-gray-900 dark:text-white text-center">
-        Steve Kajwang
+        Stephen Ochieng
       </h2>
     </div>
   );

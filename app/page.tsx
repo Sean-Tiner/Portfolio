@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
-import ProfileSection from './components/ProfileSection';
+//import ProfileSection from './components/ProfileSection';
 import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
@@ -47,14 +47,15 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-gray-900 dark:bg-gray-900 transition-colors duration-500">
-      <Header 
-        activeSection={activeSection} 
-        onSectionClick={scrollToSection} 
+      <Header
+        activeSection={activeSection}
+        onSectionClick={scrollToSection}
       />
 
-      <section className="bg-gray-900 py-8">
+      {/* <section className="bg-gradient-to-b from-gray-900 via-gray-800 to-transparent py-16">
         <ProfileSection />
-      </section>
+      </section> */}
+
 
       <div id="home">
         <Hero onScrollToSection={scrollToSection} />
