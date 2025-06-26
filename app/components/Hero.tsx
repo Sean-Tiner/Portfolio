@@ -3,7 +3,6 @@
 import React from 'react';
 import { ChevronDown, Download, ExternalLink } from 'lucide-react';
 import { personalInfo } from '@/app/data/personal';
-import ProfileSection from './ProfileSection';
 
 interface HeroProps {
   onScrollToSection: (section: string) => void;
@@ -22,10 +21,6 @@ const Hero: React.FC<HeroProps> = ({ onScrollToSection }) => {
       {/* Main content */}
       <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
 
-        {/* Profile picture */}
-        <div className="mb-8">
-          <ProfileSection />
-        </div>
 
         {/* Greeting */}
         <div className="mb-6">

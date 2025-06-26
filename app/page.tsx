@@ -2,18 +2,16 @@
 
 import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
+import ProfileSection from './components/ProfileSection';
 import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
-import ProfileSection from './components/ProfileSection';
-
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState('home');
 
-  // Function to scroll to a section
   const scrollToSection = (sectionId: string) => {
     if (sectionId === 'home') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -26,7 +24,6 @@ export default function Home() {
     setActiveSection(sectionId);
   };
 
-  // Track which section is currently visible
   useEffect(() => {
     const handleScroll = () => {
       const sections = ['home', 'about', 'skills', 'projects', 'contact'];
@@ -49,35 +46,30 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-gray-900">
+    <main className="min-h-screen bg-gray-900 dark:bg-gray-900 transition-colors duration-500">
       <Header 
         activeSection={activeSection} 
         onSectionClick={scrollToSection} 
       />
 
-      <div className="pt-6">
+      <section className="bg-gray-900 py-8">
         <ProfileSection />
-      </div>
+      </section>
 
-      <div id="home"></div>
-      
       <div id="home">
         <Hero onScrollToSection={scrollToSection} />
       </div>
-      
+
       <About />
       <Skills />
       <Projects />
       <Contact />
-      
-      {/* Footer */}
+
       <footer className="bg-black text-center py-8">
         <p className="text-gray-400">
-          © 2025 Your Name. Built with Next.js and TypeScript.
+          © 2025 Stephen Ochieng. Built with Next.js and TypeScript.
         </p>
       </footer>
     </main>
   );
-
-   
 }
