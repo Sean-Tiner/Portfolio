@@ -1,40 +1,21 @@
 'use client';
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 
 export default function Home() {
-  const [activeSection, setActiveSection] = useState('home');
-
+  // Simple scroll to top function for Hero component if needed
   const scrollToSection = (sectionId: string) => {
     if (sectionId === 'home') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    setActiveSection(sectionId);
   };
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 100;
-      
-      // Since we only have the home section now, always set to home when scrolling
-      if (scrollPosition < 100) {
-        setActiveSection('home');
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   return (
     <main className="min-h-screen bg-gray-900 dark:bg-gray-900 transition-colors duration-500">
-      <Header
-        activeSection={activeSection}
-        onSectionClick={scrollToSection}
-      />
+      <Header />
       
-      <div id="home">
+      <div id="home" className="pt-16"> {/* Add padding for fixed header */}
         <Hero onScrollToSection={scrollToSection} />
       </div>
 
