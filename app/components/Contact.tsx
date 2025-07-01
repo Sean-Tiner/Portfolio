@@ -1,59 +1,104 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Mail, Phone, MapPin, Github, Linkedin, Send } from 'lucide-react';
 import { personalInfo } from '@/app/data/personal';
 
 const Contact: React.FC = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: ''
-  });
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<{
+    success: boolean;
+    message: string;
+  } | null>(null);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+  useEffect(() => {
+    if (submitStatus) {
+      const timeout = setTimeout(() => setSubmitStatus(null), 6000);
+      return () => clearTimeout(timeout);
+    }
+  }, [submitStatus]);
+
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // For now, we'll just create a mailto link
-    const subject = `Portfolio Contact from ${formData.name}`;
-    const body = `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`;
-    const mailtoLink = `mailto:${personalInfo.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.location.href = mailtoLink;
+
+    // Simple client-side validation
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      setSubmitStatus({
+        success: false,
+        message: 'Please fill in all fields before submitting.',
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubmitStatus(null);
+
+    try {
+      const response = await fetch('/api/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      let data = { error: 'Unexpected error' };
+      try {
+        data = await response.json();
+      } catch (parseErr) {
+        console.error('Error parsing response:', parseErr);
+      }
+
+      if (response.ok) {
+        setSubmitStatus({
+          success: true,
+          message: 'Message sent successfully! I will get back to you soon.',
+        });
+        setFormData({ name: '', email: '', message: '' });
+      } else {
+        setSubmitStatus({
+          success: false,
+          message: data.error || 'Failed to send message. Please try again.',
+        });
+      }
+    } catch (error) {
+      console.error('Submission error:', error);
+      setSubmitStatus({
+        success: false,
+        message: 'An error occurred. Please try again later.',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <section id="contact" className="py-20 bg-gray-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
+        {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-            Get In Touch
-          </h2>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Get In Touch</h2>
           <div className="w-20 h-1 bg-gradient-to-r from-purple-400 to-pink-400 mx-auto mb-6"></div>
           <p className="text-gray-400 max-w-2xl mx-auto">
-            I&apos;m always open to discussing new opportunities, collaborations, or just having a chat about technology
+            I&apos;m always open to discussing new opportunities, collaborations, or just chatting about tech.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Contact Information */}
+          {/* Contact Info */}
           <div className="space-y-8">
             <div>
-              <h3 className="text-2xl font-semibold text-white mb-6">
-                Let&apos;s Connect
-              </h3>
+              <h3 className="text-2xl font-semibold text-white mb-6">Let&apos;s Connect</h3>
               <p className="text-gray-400 mb-8">
                 Feel free to reach out through any of these channels. I typically respond within 24 hours.
               </p>
             </div>
 
-            {/* Contact Details */}
             <div className="space-y-6">
               <div className="flex items-center space-x-4">
                 <div className="bg-purple-600 p-3 rounded-lg">
@@ -90,7 +135,6 @@ const Contact: React.FC = () => {
               </div>
             </div>
 
-            {/* Social Links */}
             <div className="pt-8">
               <h4 className="text-white font-medium mb-4">Follow Me</h4>
               <div className="flex space-x-4">
@@ -116,10 +160,8 @@ const Contact: React.FC = () => {
 
           {/* Contact Form */}
           <div className="bg-gray-800 p-8 rounded-lg">
-            <h3 className="text-2xl font-semibold text-white mb-6">
-              Send a Message
-            </h3>
-            
+            <h3 className="text-2xl font-semibold text-white mb-6">Send a Message</h3>
+
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label htmlFor="name" className="block text-white font-medium mb-2">
@@ -171,11 +213,24 @@ const Contact: React.FC = () => {
 
               <button
                 type="submit"
-                className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-purple-700 hover:to-pink-700 transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2"
+                disabled={isSubmitting}
+                className={`w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 flex items-center justify-center space-x-2 ${
+                  isSubmitting ? 'opacity-70 cursor-not-allowed' : 'hover:from-purple-700 hover:to-pink-700 hover:scale-105'
+                }`}
               >
                 <Send className="w-5 h-5" />
-                <span>Send Message</span>
+                <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
               </button>
+
+              {submitStatus && (
+                <div
+                  className={`p-4 rounded-lg text-sm ${
+                    submitStatus.success ? 'bg-green-900 text-green-200' : 'bg-red-900 text-red-200'
+                  }`}
+                >
+                  {submitStatus.message}
+                </div>
+              )}
             </form>
           </div>
         </div>
