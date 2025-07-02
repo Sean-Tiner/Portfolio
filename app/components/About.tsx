@@ -37,7 +37,7 @@ const About: React.FC = () => {
             <div className="w-64 h-64 mx-auto lg:mx-0 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full p-1">
               <div className="w-full h-full rounded-full overflow-hidden">
                 <Image
-                  src="/profile.jpg"
+                  src="/cvz.jpg"
                   alt="Stephen Ochieng"
                   width={256}
                   height={256}
