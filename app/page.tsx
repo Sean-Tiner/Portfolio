@@ -21,7 +21,7 @@ export default function Home() {
 
       <footer className="bg-black text-center py-8">
         <p className="text-gray-400">
-          © 2025 Stephen Ochieng. Built with Next.js and TypeScript.
+          © 2025 Stephen Ochieng. All rights reserved.
         </p>
       </footer>
     </main>
