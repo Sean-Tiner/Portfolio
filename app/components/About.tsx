@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Code, Zap, Users, Target, Download, Github, Linkedin, Twitter } from 'lucide-react';
-import { personalInfo } from '@/app/data/personal';
+//import { personalInfo } from '@/app/data/personal';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -62,10 +62,10 @@ const About: React.FC = () => {
               <a href="/resume.pdf" download className="bg-purple-600 px-4 py-2 rounded-full flex items-center gap-2 hover:bg-purple-700">
                 <Download size={18} /> Download Resume
               </a>
-              <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-white">
+              <a href="https://github.com/StephenOdhiamboOchieng" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-white">
                 <Github />
               </a>
-              <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-white">
+              <a href="https://www.linkedin.com/in/stephen-ochieng-92a52733a/" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-white">
                 <Linkedin />
               </a>
               <a href="https://twitter.com/yourhandle" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-white">
@@ -79,7 +79,8 @@ const About: React.FC = () => {
             <div>
               <h3 className="text-2xl font-semibold mb-4">My Story</h3>
               <p className="text-gray-300 leading-relaxed mb-6">
-                {personalInfo.bio}
+                I’m an enthusiastic full-stack developer with more than 2 years of practical experience in creating scalable web applications. 
+                My path in software development has been fueled by curiosity and a strong passion for tackling challenging problems.
               </p>
               <p className="text-gray-300 leading-relaxed">
                 I specialize in creating full-stack applications using modern technologies 
