@@ -14,16 +14,10 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-gray-900 dark:bg-gray-900 transition-colors duration-500">
       <Header />
-      
+
       <div id="home" className="pt-16"> {/* Add padding for fixed header */}
         <Hero onScrollToSection={scrollToSection} />
       </div>
-
-      <footer className="bg-black text-center py-8">
-        <p className="text-gray-400">
-          © 2025 Stephen Ochieng. All rights reserved.
-        </p>
-      </footer>
     </main>
   );
 }
