@@ -7,7 +7,7 @@ const ProfileSection = () => {
     <div className="flex flex-col items-center">
       <div className="relative w-40 h-40 sm:w-48 sm:h-48 rounded-full overflow-hidden border-4 border-purple-400 shadow-lg">
         <Image
-          src="/images/profile.jpg"
+          src="/images/cvz.jpg"
           alt="Stephen Ochieng Profile Picture"
           fill
           sizes="(max-width: 640px) 160px, 192px"
