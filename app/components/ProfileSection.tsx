@@ -9,8 +9,9 @@ const ProfileSection = () => {
         <Image
           src="/images/profile.jpg"
           alt="Stephen Ochieng Profile Picture"
-          layout="fill"
-          objectFit="cover"
+          fill
+          sizes="(max-width: 640px) 160px, 192px"
+          className="object-cover"
           priority
         />
       </div>
