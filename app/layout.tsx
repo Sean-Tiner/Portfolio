@@ -61,11 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                     className="hover:text-purple-400 transition-colors">
                     <Linkedin className="w-5 h-5" />
                   </a>
-                  <a href="https://twitter.com/yourhandle" target="_blank" rel="noopener noreferrer"
-                    className="hover:text-purple-400 transition-colors">
-                    <Twitter className="w-5 h-5" />
-                  </a>
-                  <a href="mailto:your@email.com"
+                  <a href="mailto:stephenochieng783@gmail.com"
                     className="hover:text-purple-400 transition-colors">
                     <Mail className="w-5 h-5" />
                   </a>
@@ -78,7 +74,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             {/* Bottom bar */}
             <div className="border-t border-gray-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-sm">
               <p>© {new Date().getFullYear()} Stephen Ochieng. All rights reserved.</p>
-              <p className="text-gray-500">Built with Next.js & Tailwind CSS</p>
             </div>
           </div>
         </footer>
