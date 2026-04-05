@@ -69,7 +69,7 @@ const About: React.FC = () => {
             <div>
               <h3 className="text-2xl font-semibold mb-4">My Story</h3>
               <p className="text-gray-300 leading-relaxed mb-6">
-                I'm an enthusiastic full-stack developer with more than 2 years of practical experience in creating scalable web applications.
+                I&apos;m an enthusiastic full-stack developer with more than 2 years of practical experience in creating scalable web applications.
                 My path in software development has been fueled by curiosity and a strong passion for tackling challenging problems.
               </p>
               <p className="text-gray-300 leading-relaxed">
