@@ -28,7 +28,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <div>
                 <h3 className="text-white text-xl font-bold mb-2">Stephen Ochieng</h3>
                 <p className="text-sm text-gray-400 leading-relaxed">
-                  Full Stack Developer building modern, scalable web applications with TypeScript, React, Next.js and AdonisJS.
+                  Full Stack Developer building modern, scalable web applications with TypeScript, React, Next.js, AdonisJS, PHP, Laravel and more.
                 </p>
               </div>
 
