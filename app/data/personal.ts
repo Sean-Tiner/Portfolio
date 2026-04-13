@@ -2,7 +2,7 @@
 export const personalInfo = {
   name: "Stephen Ochieng",
   title: "Full Stack Developer",
-  tagline: "Building modern web applications with TypeScript, React, Next.js, and AdonisJS",
+  tagline: "Building modern web applications with TypeScript, React, Next.js, AdonisJS, PHP and Laravel.",
   bio: "I'm a passionate full-stack developer with over 2 years of hands-on experience building scalable web applications. My journey in software development has been driven by curiosity and a love for solving complex problems.",
 
   // Contact information

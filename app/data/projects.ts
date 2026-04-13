@@ -40,4 +40,3 @@ export const projects: Project[] = [
   }
 ];
 
-// You can easily add more projects to this array later!
