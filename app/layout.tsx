@@ -8,8 +8,16 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Stephen Ochieng - Portfolio",
-  description: "Full Stack Developer Portfolio",
+  title: "Stephen Ochieng | Full Stack Developer (Rust, Laravel, Next.js)",
+    description:
+      "Full stack developer in Nairobi building APIs and web apps with Rust (Actix, Diesel), Laravel, AdonisJS, TypeScript and Next.js. Try live API demos.",
+    metadataBase: new URL("https://stephen-ochieng.vercel.app"),
+    openGraph: {
+      title: "Stephen Ochieng | Full Stack Developer",
+      description: "Rust, Laravel and Next.js projects with live API demos.",
+      url: "/",
+      type: "website",
+    },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -36,7 +44,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <div>
                 <h4 className="text-white font-semibold mb-4">Quick Links</h4>
                 <ul className="space-y-2 text-sm">
-                  {['home', 'about', 'skills', 'projects', 'contact'].map((link) => (
+                  {['home', 'about', 'skills', 'projects', 'demos', 'contact'].map((link) => (
                     <li key={link}>
                       <Link
                         href={`/${link === 'home' ? '' : link}`}
