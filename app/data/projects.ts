@@ -46,6 +46,6 @@ export const projects: Project[] = [
       technologies: ['PHP', 'Laravel', 'JWT', 'Queues', 'REST'],
       demo: '/demos',
       featured: true,
-      duration: 'Client project (in production)'
+      duration: 'Client project (in development)'
     }
 ];
