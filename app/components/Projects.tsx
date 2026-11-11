@@ -1,13 +1,14 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ExternalLink, Github, Calendar, Users } from 'lucide-react';
+import Link from 'next/link';
+import { ExternalLink, Github, Calendar, Users, Play } from 'lucide-react';
 import { projects } from '@/app/data/projects';
 
 const Projects: React.FC = () => {
   const [filter, setFilter] = useState<'all' | 'featured'>('all');
 
-  const filteredProjects = filter === 'featured' 
+  const filteredProjects = filter === 'featured'
     ? projects.filter(project => project.featured)
     : projects;
 
@@ -58,9 +59,8 @@ const Projects: React.FC = () => {
             >
               {/* Project Image Placeholder */}
               <div className="h-48 bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center relative">
-                <div className="text-white text-center">
-                  <div className="text-4xl mb-2">🚀</div>
-                  <div className="text-sm opacity-75">Project Screenshot</div>
+                <div className="px-6 text-center text-lg font-semibold text-white">
+                  {project.technologies.slice(0, 3).join(' · ')}
                 </div>
                 {project.featured && (
                   <div className="absolute top-4 right-4 bg-yellow-500 text-black px-2 py-1 rounded-full text-xs font-bold">
@@ -124,6 +124,15 @@ const Projects: React.FC = () => {
                       Live Demo
                     </a>
                   )}
+                  {project.demo && (
+                                    <Link
+                                      href={project.demo}
+                                      className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
+                                    >
+                                      <Play className="w-4 h-4" />
+                                      Try the API
+                                    </Link>
+                                  )}
                 </div>
               </div>
             </div>

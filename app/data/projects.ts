@@ -8,9 +8,6 @@ export const projects: Project[] = [
     title: 'My AdonisJS & Next.js Application',
     description: 'This is my main project that I\'ve been working on for 2+ years. It features user authentication, real-time updates, and a modern UI.',
     technologies: ['AdonisJS', 'Next.js', 'TypeScript', 'PostgreSQL', 'Docker'],
-    github: 'https://github.com/yourusername/your-project',  // Will do a replacement later to replace with my actual URL
-    live: 'https://your-project-demo.com',                   // Will do a replacement later to replace with my actual URL
-    image: '/projects/main-project.png',                     // Will add this image later
     featured: true,
     duration: '2+ years (ongoing)',
     team: 'Solo project'
@@ -20,8 +17,6 @@ export const projects: Project[] = [
     title: 'Docker & Kubernetes Setup',
     description: 'Created a complete containerized deployment pipeline with Docker and Kubernetes for scalable web applications.',
     technologies: ['Docker', 'Kubernetes', 'Git', 'Linux'],
-    github: 'https://github.com/yourusername/k8s-setup',
-    image: '/projects/kubernetes-project.png',
     featured: true,
     duration: '3 months',
     team: 'Solo project'
@@ -31,12 +26,26 @@ export const projects: Project[] = [
     title: 'React Dashboard',
     description: 'A responsive admin dashboard built with React and TypeScript, featuring data visualization and user management.',
     technologies: ['React', 'TypeScript', 'JavaScript'],
-    github: 'https://github.com/yourusername/react-dashboard',
-    live: 'https://your-dashboard-demo.com',
-    image: '/projects/dashboard.png',
     featured: false,
     duration: '2 months',
     team: 'Solo project'
-  }
+  },
+    {
+      id: '4',
+      title: 'Sports Federation API (Rust)',
+      description: 'Production backend for a sports federation and commerce platform: role-based permissions, approval workflows, player transfers, match events and standings, payment webhooks, invoice PDFs and a Redis job queue.',
+      technologies: ['Rust', 'Actix-web', 'Diesel', 'PostgreSQL', 'Redis', 'OpenAPI'],
+      demo: '/demos',
+      featured: true,
+      duration: 'Client project (in production)'
+    },
+    {
+      id: '5',
+      title: 'Retail Distribution API (Laravel)',
+      description: 'Retail and distribution backend with KRA eTIMS tax integration, JWT auth with refresh tokens, inventory, purchases, sales, stock transfers and queued SMS/email notifications.',
+      technologies: ['PHP', 'Laravel', 'JWT', 'Queues', 'REST'],
+      demo: '/demos',
+      featured: true,
+      duration: 'Client project (in production)'
+    }
 ];
-

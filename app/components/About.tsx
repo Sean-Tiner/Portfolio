@@ -74,7 +74,7 @@ const About: React.FC = () => {
               </p>
               <p className="text-gray-300 leading-relaxed">
                 I specialize in creating full-stack applications using modern technologies
-                like TypeScript, React, Next.js, and AdonisJS. My experience with Docker
+                like TypeScript, React, Next.js, AdonisJS, PHP and Laravel. My experience with Docker
                 and Kubernetes allows me to deploy scalable, production-ready applications.
                 I&apos;m passionate about tech because it offers endless learning and impact opportunities.
               </p>

@@ -11,6 +11,11 @@ export const skills: Skill[] = [
   { name: 'AdonisJS', category: 'backend' },
   { name: 'PHP', category: 'backend' },
   { name: 'Laravel', category: 'backend' },
+  { name: 'Rust', category: 'backend' },
+  { name: 'Actix-web', category: 'backend' },
+  { name: 'Diesel ORM', category: 'backend' },
+  { name: 'REST API Design', category: 'backend' },
+  { name: 'OpenAPI', category: 'backend' },
   // Tools
   { name: 'Docker', category: 'tools' },
   { name: 'Kubernetes', category: 'tools' },
@@ -18,4 +23,6 @@ export const skills: Skill[] = [
 
   // Database
   { name: 'MySQL', category: 'database' },
+  { name: 'PostgreSQL', category: 'database' },
+  { name: 'Redis', category: 'database' },
 ];

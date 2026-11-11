@@ -7,12 +7,13 @@ import { usePathname } from 'next/navigation';
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
-  
+
   const navItems = [
     { name: 'home', path: '/' },
     { name: 'about', path: '/about' },
     { name: 'skills', path: '/skills' },
     { name: 'projects', path: '/projects' },
+    { name: 'demos', path: '/demos' },
     { name: 'contact', path: '/contact' }
   ];
 
