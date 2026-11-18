@@ -2,13 +2,13 @@ import type { DemoBackend } from '@/types';
 
 export default function BackendCard({ backend }: { backend: DemoBackend }) {
   return (
-    <article className="rounded-xl border border-purple-500/30 bg-gray-800/60 p-6">
+    <article className="rounded-xl border border-teal-500/30 bg-gray-800/60 p-6">
       <h3 className="text-xl font-bold text-white">{backend.name}</h3>
       <p className="mt-1 text-gray-300">{backend.summary}</p>
 
       <div className="mt-4 flex flex-wrap gap-2">
         {backend.stack.map((tech) => (
-          <span key={tech} className="rounded-full bg-purple-600/20 px-3 py-1 text-xs text-purple-300">
+          <span key={tech} className="rounded-full bg-teal-600/20 px-3 py-1 text-xs text-teal-300">
             {tech}
           </span>
         ))}

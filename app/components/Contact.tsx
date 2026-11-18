@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Mail, Phone, MapPin, Github, Linkedin, Send } from 'lucide-react';
+import { Mail, Phone, MapPin, Github, Send } from 'lucide-react';
 import { personalInfo } from '@/app/data/personal';
 
 const Contact: React.FC = () => {
@@ -83,7 +83,7 @@ const Contact: React.FC = () => {
         {/* Header */}
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Get In Touch</h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-purple-400 to-pink-400 mx-auto mb-6"></div>
+          <div className="w-20 h-1 bg-gradient-to-r from-teal-400 to-cyan-400 mx-auto mb-6"></div>
           <p className="text-gray-400 max-w-2xl mx-auto">
             I&apos;m always open to discussing new opportunities, collaborations, or just chatting about tech.
           </p>
@@ -101,31 +101,31 @@ const Contact: React.FC = () => {
 
             <div className="space-y-6">
               <div className="flex items-center space-x-4">
-                <div className="bg-purple-600 p-3 rounded-lg">
+                <div className="bg-teal-600 p-3 rounded-lg">
                   <Mail className="w-6 h-6 text-white" />
                 </div>
                 <div>
                   <p className="text-white font-medium">Email</p>
-                  <a href={`mailto:${personalInfo.email}`} className="text-purple-400 hover:text-purple-300">
+                  <a href={`mailto:${personalInfo.email}`} className="text-teal-400 hover:text-teal-300">
                     {personalInfo.email}
                   </a>
                 </div>
               </div>
 
               <div className="flex items-center space-x-4">
-                <div className="bg-purple-600 p-3 rounded-lg">
+                <div className="bg-teal-600 p-3 rounded-lg">
                   <Phone className="w-6 h-6 text-white" />
                 </div>
                 <div>
                   <p className="text-white font-medium">Phone</p>
-                  <a href={`tel:${personalInfo.phone}`} className="text-purple-400 hover:text-purple-300">
+                  <a href={`tel:${personalInfo.phone}`} className="text-teal-400 hover:text-teal-300">
                     {personalInfo.phone}
                   </a>
                 </div>
               </div>
 
               <div className="flex items-center space-x-4">
-                <div className="bg-purple-600 p-3 rounded-lg">
+                <div className="bg-teal-600 p-3 rounded-lg">
                   <MapPin className="w-6 h-6 text-white" />
                 </div>
                 <div>
@@ -145,14 +145,6 @@ const Contact: React.FC = () => {
                   className="bg-gray-700 p-3 rounded-lg hover:bg-gray-600 transition-colors"
                 >
                   <Github className="w-6 h-6 text-white" />
-                </a>
-                <a
-                  href={personalInfo.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-gray-700 p-3 rounded-lg hover:bg-gray-600 transition-colors"
-                >
-                  <Linkedin className="w-6 h-6 text-white" />
                 </a>
               </div>
             </div>
@@ -174,7 +166,7 @@ const Contact: React.FC = () => {
                   value={formData.name}
                   onChange={handleInputChange}
                   required
-                  className="w-full px-4 py-3 bg-gray-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-3 bg-gray-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   placeholder="Your name"
                 />
               </div>
@@ -190,7 +182,7 @@ const Contact: React.FC = () => {
                   value={formData.email}
                   onChange={handleInputChange}
                   required
-                  className="w-full px-4 py-3 bg-gray-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-3 bg-gray-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   placeholder="your.email@example.com"
                 />
               </div>
@@ -206,7 +198,7 @@ const Contact: React.FC = () => {
                   onChange={handleInputChange}
                   required
                   rows={5}
-                  className="w-full px-4 py-3 bg-gray-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 resize-none"
+                  className="w-full px-4 py-3 bg-gray-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 resize-none"
                   placeholder="Tell me about your project or just say hello!"
                 />
               </div>
@@ -214,8 +206,8 @@ const Contact: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className={`w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 flex items-center justify-center space-x-2 ${
-                  isSubmitting ? 'opacity-70 cursor-not-allowed' : 'hover:from-purple-700 hover:to-pink-700 hover:scale-105'
+                className={`w-full bg-gradient-to-r from-teal-600 to-cyan-600 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 flex items-center justify-center space-x-2 ${
+                  isSubmitting ? 'opacity-70 cursor-not-allowed' : 'hover:from-teal-700 hover:to-cyan-700 hover:scale-105'
                 }`}
               >
                 <Send className="w-5 h-5" />

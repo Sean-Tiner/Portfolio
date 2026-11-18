@@ -18,7 +18,7 @@ const Skills: React.FC = () => {
   const categoryInfo = {
     frontend: { name: 'Frontend', color: 'from-blue-400 to-blue-600' },
     backend: { name: 'Backend', color: 'from-green-400 to-green-600' },
-    tools: { name: 'Tools & DevOps', color: 'from-purple-400 to-purple-600' },
+    tools: { name: 'Tools & DevOps', color: 'from-teal-400 to-teal-600' },
     database: { name: 'Databases', color: 'from-orange-400 to-orange-600' }
   };
 
@@ -30,7 +30,7 @@ const Skills: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
             Skills & Technologies
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-purple-400 to-pink-400 mx-auto mb-6"></div>
+          <div className="w-20 h-1 bg-gradient-to-r from-teal-400 to-cyan-400 mx-auto mb-6"></div>
           <p className="text-gray-400 max-w-2xl mx-auto">
             Here are the technologies and tools I work with to bring ideas to life
           </p>

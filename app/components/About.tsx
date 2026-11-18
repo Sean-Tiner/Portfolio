@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Code, Zap, Users, Target, Download, Github, Linkedin, Twitter } from 'lucide-react';
+import { Code, Zap, Users, Target, Download, Github } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -27,7 +27,7 @@ const About: React.FC = () => {
         {/* Header */}
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold mb-4">About Me</h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-purple-400 to-pink-400 mx-auto"></div>
+          <div className="w-20 h-1 bg-gradient-to-r from-teal-400 to-cyan-400 mx-auto"></div>
         </div>
 
         {/* Photo + Bio */}
@@ -35,11 +35,11 @@ const About: React.FC = () => {
 
           {/* Left Column: Profile Photo and Social Links */}
           <div className="space-y-8 text-center lg:text-left">
-            <div className="w-64 h-64 mx-auto lg:mx-0 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full p-1">
+            <div className="w-64 h-64 mx-auto lg:mx-0 bg-gradient-to-br from-teal-500 to-cyan-500 rounded-full p-1">
               <div className="w-full h-full rounded-full overflow-hidden">
                 <Image
                   src="/images/cvz.jpg"
-                  alt="Stephen Ochieng"
+                  alt="Sean Tiner"
                   width={256}
                   height={256}
                   className="object-cover w-full h-full"
@@ -49,17 +49,11 @@ const About: React.FC = () => {
 
             {/* Resume & Social Links */}
             <div className="flex justify-center lg:justify-start gap-4 mt-6">
-              <a href="/resume.pdf" download className="bg-purple-600 px-4 py-2 rounded-full flex items-center gap-2 hover:bg-purple-700">
+              <a href="/resume.pdf" download className="bg-teal-600 px-4 py-2 rounded-full flex items-center gap-2 hover:bg-teal-700">
                 <Download size={18} /> Download Resume
               </a>
-              <a href="https://github.com/StephenOdhiamboOchieng" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-white">
+              <a href="https://github.com/Sean-Tiner" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-white">
                 <Github />
-              </a>
-              <a href="https://www.linkedin.com/in/stephen-ochieng-92a52733a/" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-white">
-                <Linkedin />
-              </a>
-              <a href="https://twitter.com/yourhandle" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-white">
-                <Twitter />
               </a>
             </div>
           </div>
@@ -85,17 +79,17 @@ const About: React.FC = () => {
         {/* Stats + Highlights - unified full-width row */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12">
           <div className="bg-gray-800 p-6 rounded-lg">
-            <div className="text-2xl font-bold text-purple-400">2+</div>
+            <div className="text-2xl font-bold text-teal-400">2+</div>
             <div className="text-gray-300">Years Experience</div>
           </div>
           <div className="bg-gray-800 p-6 rounded-lg">
-            <div className="text-2xl font-bold text-purple-400">10+</div>
+            <div className="text-2xl font-bold text-teal-400">10+</div>
             <div className="text-gray-300">Technologies</div>
           </div>
           {highlights.map((highlight, index) => (
             <div key={index} className="bg-gray-800 p-4 rounded-lg">
               <div className="flex items-center mb-2">
-                <div className="text-purple-400 mr-3">{highlight.icon}</div>
+                <div className="text-teal-400 mr-3">{highlight.icon}</div>
                 <h4 className="font-semibold">{highlight.title}</h4>
               </div>
               <p className="text-gray-400 text-sm">{highlight.description}</p>
@@ -108,7 +102,7 @@ const About: React.FC = () => {
           <h3 className="text-2xl font-semibold text-center mb-8">What I Do</h3>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
             {services.map((service, i) => (
-              <div key={i} className="bg-gray-800 p-4 rounded-lg text-gray-300 hover:bg-purple-600 hover:text-white transition">
+              <div key={i} className="bg-gray-800 p-4 rounded-lg text-gray-300 hover:bg-teal-600 hover:text-white transition">
                 {service}
               </div>
             ))}
@@ -126,7 +120,7 @@ const About: React.FC = () => {
         {/* Contact CTA */}
         <div className="mt-16 text-center">
           <Link href="/contact">
-            <span className="bg-pink-600 hover:bg-pink-700 text-white px-6 py-3 rounded-full text-lg transition cursor-pointer inline-block">
+            <span className="bg-cyan-600 hover:bg-cyan-700 text-white px-6 py-3 rounded-full text-lg transition cursor-pointer inline-block">
               Let&apos;s Connect
             </span>
           </Link>

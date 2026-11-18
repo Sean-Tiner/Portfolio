@@ -31,7 +31,7 @@ export default function ApiPlayground() {
   };
 
   return (
-    <div className="rounded-xl border border-purple-500/30 bg-gray-800/60 p-6">
+    <div className="rounded-xl border border-teal-500/30 bg-gray-800/60 p-6">
       <div className="flex flex-col gap-3 sm:flex-row">
         <select
           className="flex-1 rounded-lg bg-gray-900 p-3 text-gray-100"
@@ -45,7 +45,7 @@ export default function ApiPlayground() {
         <button
           onClick={send}
           disabled={loading}
-          className="rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 px-6 py-3 font-semibold text-white disabled:opacity-50"
+          className="rounded-lg bg-gradient-to-r from-teal-600 to-cyan-600 px-6 py-3 font-semibold text-white disabled:opacity-50"
         >
           {loading ? 'Sending…' : 'Send GET'}
         </button>

@@ -20,7 +20,7 @@ const Projects: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
             My Projects
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-purple-400 to-pink-400 mx-auto mb-6"></div>
+          <div className="w-20 h-1 bg-gradient-to-r from-teal-400 to-cyan-400 mx-auto mb-6"></div>
           <p className="text-gray-400 max-w-2xl mx-auto mb-8">
             Here are some of the projects I&apos;ve worked on, showcasing my skills and experience
           </p>
@@ -31,7 +31,7 @@ const Projects: React.FC = () => {
               onClick={() => setFilter('all')}
               className={`px-6 py-2 rounded-full transition-all ${
                 filter === 'all'
-                  ? 'bg-purple-600 text-white'
+                  ? 'bg-teal-600 text-white'
                   : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
               }`}
             >
@@ -41,7 +41,7 @@ const Projects: React.FC = () => {
               onClick={() => setFilter('featured')}
               className={`px-6 py-2 rounded-full transition-all ${
                 filter === 'featured'
-                  ? 'bg-purple-600 text-white'
+                  ? 'bg-teal-600 text-white'
                   : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
               }`}
             >
@@ -55,10 +55,10 @@ const Projects: React.FC = () => {
           {filteredProjects.map((project) => (
             <div
               key={project.id}
-              className="bg-gray-900 rounded-lg overflow-hidden hover:transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-purple-500/10"
+              className="bg-gray-900 rounded-lg overflow-hidden hover:transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-teal-500/10"
             >
               {/* Project Image Placeholder */}
-              <div className="h-48 bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center relative">
+              <div className="h-48 bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center relative">
                 <div className="px-6 text-center text-lg font-semibold text-white">
                   {project.technologies.slice(0, 3).join(' · ')}
                 </div>
@@ -79,7 +79,7 @@ const Projects: React.FC = () => {
                   {project.technologies.map((tech, index) => (
                     <span
                       key={index}
-                      className="px-3 py-1 bg-gray-700 text-purple-300 rounded-full text-xs"
+                      className="px-3 py-1 bg-gray-700 text-teal-300 rounded-full text-xs"
                     >
                       {tech}
                     </span>
@@ -118,7 +118,7 @@ const Projects: React.FC = () => {
                       href={project.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
+                      className="flex items-center gap-2 px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition-colors"
                     >
                       <ExternalLink className="w-4 h-4" />
                       Live Demo
@@ -127,7 +127,7 @@ const Projects: React.FC = () => {
                   {project.demo && (
                                     <Link
                                       href={project.demo}
-                                      className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
+                                      className="flex items-center gap-2 px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition-colors"
                                     >
                                       <Play className="w-4 h-4" />
                                       Try the API

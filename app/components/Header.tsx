@@ -28,7 +28,7 @@ const Header = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4">
           {/* Logo */}
-          <Link href="/" className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+          <Link href="/" className="text-2xl font-bold bg-gradient-to-r from-teal-400 to-cyan-400 bg-clip-text text-transparent">
             Portfolio
           </Link>
 
@@ -40,8 +40,8 @@ const Header = () => {
                 href={item.path}
                 className={`capitalize transition-colors cursor-pointer ${
                   isActive(item.path)
-                    ? 'text-purple-400'
-                    : 'text-white hover:text-purple-300'
+                    ? 'text-teal-400'
+                    : 'text-white hover:text-teal-300'
                 }`}
               >
                 {item.name}
@@ -70,8 +70,8 @@ const Header = () => {
                 onClick={() => setIsMenuOpen(false)}
                 className={`block w-full text-left capitalize transition-colors ${
                   isActive(item.path)
-                    ? 'text-purple-400'
-                    : 'text-white hover:text-purple-300'
+                    ? 'text-teal-400'
+                    : 'text-white hover:text-teal-300'
                 }`}
               >
                 {item.name}

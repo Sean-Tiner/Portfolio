@@ -12,10 +12,10 @@ interface HeroProps {
 
 const Hero: React.FC<HeroProps> = ({ onScrollToSection }) => {
   return (
-    <section className="min-h-screen flex items-center justify-center relative bg-gradient-to-br from-gray-100 via-purple-100 to-violet-200 dark:from-gray-900 dark:via-purple-900 dark:to-violet-900 transition-colors duration-500">
+    <section className="min-h-screen flex items-center justify-center relative bg-gradient-to-br from-gray-100 via-teal-100 to-emerald-200 dark:from-gray-900 dark:via-teal-900 dark:to-emerald-900 transition-colors duration-500">
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-purple-400 dark:bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-pink-300 dark:bg-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
+        <div className="absolute -top-40 -right-40 w-80 h-80 bg-teal-400 dark:bg-teal-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
+        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-cyan-300 dark:bg-cyan-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
         <div className="absolute top-40 left-40 w-80 h-80 bg-blue-300 dark:bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
       </div>
 
@@ -27,7 +27,7 @@ const Hero: React.FC<HeroProps> = ({ onScrollToSection }) => {
 
           <div className="w-full md:w-2/3 text-center md:text-left">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4">
-              <span className="bg-gradient-to-r from-black via-purple-700 to-purple-500 dark:from-white dark:via-purple-200 dark:to-purple-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-black via-teal-700 to-teal-500 dark:from-white dark:via-teal-200 dark:to-teal-400 bg-clip-text text-transparent">
                 {personalInfo.name}
               </span>
             </h1>
@@ -40,14 +40,14 @@ const Hero: React.FC<HeroProps> = ({ onScrollToSection }) => {
               {personalInfo.tagline}
             </p>
 
-            <p className="text-base sm:text-lg text-purple-800 dark:text-purple-300 font-medium mb-6">
+            <p className="text-base sm:text-lg text-teal-800 dark:text-teal-300 font-medium mb-6">
               {personalInfo.bio}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 items-center sm:items-start md:items-center justify-center md:justify-start mb-8">
               <button
                 onClick={() => onScrollToSection('projects')}
-                className="group px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold rounded-lg hover:from-purple-700 hover:to-pink-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-purple-500/25"
+                className="group px-8 py-4 bg-gradient-to-r from-teal-600 to-cyan-600 text-white font-semibold rounded-lg hover:from-teal-700 hover:to-cyan-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-teal-500/25"
               >
                 View My Work
                 <ExternalLink className="inline-block ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -56,7 +56,7 @@ const Hero: React.FC<HeroProps> = ({ onScrollToSection }) => {
               <a
                 href={personalInfo.resumeUrl}
                 download
-                className="group px-8 py-4 border-2 border-purple-500 text-purple-600 dark:text-purple-400 dark:border-purple-400 font-semibold rounded-lg hover:bg-purple-500 hover:text-white transition-all duration-300 transform hover:scale-105"
+                className="group px-8 py-4 border-2 border-teal-500 text-teal-600 dark:text-teal-400 dark:border-teal-400 font-semibold rounded-lg hover:bg-teal-500 hover:text-white transition-all duration-300 transform hover:scale-105"
               >
                 Download Resume
                 <Download className="inline-block ml-2 w-4 h-4 group-hover:translate-y-1 transition-transform" />
@@ -65,7 +65,7 @@ const Hero: React.FC<HeroProps> = ({ onScrollToSection }) => {
 
             <button
               onClick={() => onScrollToSection('about')}
-              className="animate-bounce text-purple-600 dark:text-purple-300 hover:text-white transition-colors"
+              className="animate-bounce text-teal-600 dark:text-teal-300 hover:text-white transition-colors"
               aria-label="Scroll to about section"
             >
               <ChevronDown size={32} />
