@@ -7,12 +7,12 @@ export const personalInfo = {
 
   // Contact information
   email: "tinersean942@gmail.com",
-  phone: "xxxxxx",
-  location: "Carlifornia, United States of America",
+  phone: "+1 (949) 762-4292",
+  location: "CA, USA",
 
   // Social links
   github: "https://github.com/Sean-Tiner",
 
   // Resume
-  resumeUrl: "/resume.pdf"                         
+  resumeUrl: "/resume.pdf"
 };
