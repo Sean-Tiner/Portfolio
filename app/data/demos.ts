@@ -16,13 +16,13 @@ export const backends: DemoBackend[] = [
   {
     id: 'retail',
     name: 'Retail Distribution API',
-    summary: 'Retail and distribution backend with KRA eTIMS tax integration.',
+    summary: 'Retail and distribution backend with tax-authority e-invoicing integration.',
     stack: ['PHP', 'Laravel', 'Eloquent', 'JWT', 'Queues'],
     highlights: [
       'Repository, Criteria, Presenter and Transformer layering',
       'JWT auth with refresh tokens and permission middleware',
       'Inventory, purchases, sales and stock transfers across branches',
-      'Queued SMS and email notifications; eTIMS sync jobs',
+      'Queued SMS and email notifications; tax-authority sync jobs',
     ],
   },
 ];
@@ -30,8 +30,8 @@ export const backends: DemoBackend[] = [
 export const endpoints: DemoEndpoint[] = [
   { label: 'List matches', service: 'league', path: '/matches', description: 'Paginated fixtures and results' },
   { label: 'League standings', service: 'league', path: '/standings', description: 'Computed from match results' },
-  { label: 'List products', service: 'retail', path: '/products', description: 'Catalogue with units and tax category' },
-  { label: 'List sales', service: 'retail', path: '/sales', description: 'Sales with eTIMS sync status' },
+  { label: 'List products', service: 'retail', path: '/products', description: 'Catalogue with units and sales tax category' },
+  { label: 'List sales', service: 'retail', path: '/sales', description: 'Sales with sales tax and receipt status' },
 ];
 
 // Fictional data. Keys are `${service}:${path}`.
@@ -54,16 +54,16 @@ export const fixtures: Record<string, unknown> = {
   },
   'retail:/products': {
     data: [
-      { id: 101, sku: 'RICE-5LB', name: 'Long Grain Rice 5 lb', unit: 'Bag', price: 6.49, currency: 'USD', tax_category: 'exempt' },
-      { id: 102, sku: 'OIL-48OZ', name: 'Canola Oil 48 oz', unit: 'Bottle', price: 5.29, currency: 'USD', tax_category: 'exempt' },
-      { id: 103, sku: 'SOAP-4OZ', name: 'Bar Soap 4 oz', unit: 'Bar', price: 1.79, currency: 'USD', tax_category: 'taxable' },
+      { id: 101, sku: 'RICE-5LB', name: 'Long Grain Rice 5 lb', unit: 'Bag', price: 6.49, currency: 'USD', tax_category: 'exempt', tax_rate: 0 },
+      { id: 102, sku: 'OIL-48OZ', name: 'Canola Oil 48 oz', unit: 'Bottle', price: 5.29, currency: 'USD', tax_category: 'exempt', tax_rate: 0 },
+      { id: 103, sku: 'SOAP-4OZ', name: 'Bar Soap 4 oz', unit: 'Bar', price: 1.79, currency: 'USD', tax_category: 'taxable', tax_rate: 0.0825 },
     ],
     meta: { page: 1, per_page: 3, total: 3 },
   },
   'retail:/sales': {
     data: [
-      { id: 5001, branch: 'Downtown Store', total: 48.75, currency: 'USD', payment_type: 'Card', etims_status: 'synced', created_at: '2026-12-18T15:12:00Z' },
-      { id: 5002, branch: 'Downtown Store', total: 19.3, currency: 'USD', payment_type: 'Cash', etims_status: 'pending', created_at: '2026-12-18T15:40:00Z' },
+      { id: 5001, branch: 'Downtown Store', subtotal: 45.0, sales_tax: 3.71, total: 48.71, currency: 'USD', payment_type: 'Card', receipt_status: 'sent', created_at: '2026-12-18T15:12:00Z' },
+      { id: 5002, branch: 'Downtown Store', subtotal: 18.0, sales_tax: 1.49, total: 19.49, currency: 'USD', payment_type: 'Cash', receipt_status: 'pending', created_at: '2026-12-18T15:40:00Z' },
     ],
     meta: { page: 1, per_page: 2, total: 2 },
   },

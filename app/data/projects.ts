@@ -42,7 +42,7 @@ export const projects: Project[] = [
     {
       id: '5',
       title: 'Retail Distribution API (Laravel)',
-      description: 'Retail and distribution backend with KRA eTIMS tax integration, JWT auth with refresh tokens, inventory, purchases, sales, stock transfers and queued SMS/email notifications.',
+      description: 'Retail and distribution backend with tax-authority e-invoicing integration, JWT auth with refresh tokens, inventory, purchases, sales, stock transfers and queued SMS/email notifications.',
       technologies: ['PHP', 'Laravel', 'JWT', 'Queues', 'REST'],
       demo: '/demos',
       featured: true,

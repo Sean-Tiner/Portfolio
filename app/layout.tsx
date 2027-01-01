@@ -10,7 +10,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 export const metadata: Metadata = {
   title: "Sean Tiner | Full Stack Developer (Rust, Laravel, Next.js)",
     description:
-      "Full stack developer in Nairobi building APIs and web apps with Rust (Actix, Diesel), Laravel, AdonisJS, TypeScript and Next.js. Try live API demos.",
+      "Full stack developer building APIs and web apps with Rust (Actix, Diesel), Laravel, AdonisJS, TypeScript and Next.js. Try live API demos.",
     metadataBase: new URL("https://sean-tiner.vercel.app"),
     openGraph: {
       title: "Sean Tiner | Full Stack Developer",

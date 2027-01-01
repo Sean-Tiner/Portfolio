@@ -113,7 +113,7 @@ const About: React.FC = () => {
         <div className="mt-16 text-center max-w-2xl mx-auto">
           <h3 className="text-2xl font-semibold mb-4">When I&apos;m Not Coding</h3>
           <p className="text-gray-300">
-            I enjoy cycling, mentoring young developers, and exploring local cafes in Nairobi. A fun fact: I once debugged a production bug using only logs and intuition—before my first cup of coffee!
+            I enjoy cycling, mentoring young developers, and exploring local cafes. A fun fact: I once debugged a production bug using only logs and intuition—before my first cup of coffee!
           </p>
         </div>
 
